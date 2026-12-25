@@ -14,7 +14,8 @@ p{margin:0}
 button,input{font:inherit;min-height:52px;border-radius:14px;border:0;padding:10px 18px}
 button{background:var(--sun);color:var(--ink);cursor:pointer}
 button.alt{background:var(--deep);color:#fff}
-button.on{outline:4px solid #fff}
+button.on{outline:4px solid #fff}button.alt.sure{background:var(--sun);color:var(--ink)}
+.panel button.alt{box-shadow:inset 0 0 0 2px #fff}
 button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:4px solid #fff;outline-offset:2px}
 input{width:100%;background:#fff;color:var(--ink)}
@@ -2766,6 +2767,308 @@ const QUESTIONS=[
 "Qui oserait se plaindre au restaurant ?",
 "Qui résisterait une semaine sans téléphone ?",
 "Qui tiendrait une journée entière sans parler ?"];
+/* mode adulte : anecdotes de soirée, à choisir et confirmer avant la partie */
+const ADULT=[
+"Qui a la pire anecdote de soirée ?",
+"Qui a la meilleure anecdote de soirée ?",
+"Qui a déjà oublié la moitié d'une soirée ?",
+"Qui a eu la pire gueule de bois de sa vie ?",
+"Qui jure « plus jamais » après chaque gueule de bois ?",
+"Qui tient le moins bien l'alcool ?",
+"Qui prétend tenir l'alcool alors que pas du tout ?",
+"Qui est déjà pompette après un verre ?",
+"Qui devient philosophe après deux verres ?",
+"Qui devient sentimental après deux verres ?",
+"Qui dit « je t'aime » à tout le monde en soirée ?",
+"Qui parle une langue étrangère couramment après deux verres ?",
+"Qui danse seulement quand il y a un verre à la main ?",
+"Qui s'est déjà endormi en pleine soirée ?",
+"Qui s'est déjà endormi dans un endroit improbable après une fête ?",
+"Qui a déjà vomi dans un endroit très gênant ?",
+"Qui a déjà raté le travail à cause d'une soirée ?",
+"Qui est déjà allé travailler sans avoir dormi ?",
+"Qui a déjà fait semblant d'être sobre devant ses parents ?",
+"Qui s'est fait griller par ses parents en rentrant de soirée ?",
+"Qui rentrait par la fenêtre après une soirée ?",
+"Qui a menti le plus à ses parents sur ses soirées ?",
+"Qui a organisé la pire fête chez ses parents ?",
+"Qui a déjà goûté l'alcool des parents en cachette ?",
+"Qui a remplacé l'alcool des parents par de l'eau ?",
+"Qui fait les pires mélanges au bar ?",
+"Qui fait les meilleurs cocktails ?",
+"Qui s'y connaît vraiment en vin ?",
+"Qui fait semblant de s'y connaître en vin ?",
+"Qui critique le vin mais finit la bouteille ?",
+"Qui préfère l'apéro au repas ?",
+"Qui transforme un apéro en nuit blanche ?",
+"Qui dit « juste un verre » et rentre à cinq heures ?",
+"Qui rentre toujours se coucher avant minuit ?",
+"Qui boit de l'eau toute la soirée et s'amuse le plus ?",
+"Qui est toujours le conducteur sobre de la soirée ?",
+"Qui s'occupe des autres quand la soirée dérape ?",
+"Qui tient les cheveux des copains ?",
+"Qui perd toujours quelque chose en soirée ?",
+"Qui a déjà perdu ses chaussures en soirée ?",
+"Qui a déjà perdu son téléphone en soirée ?",
+"Qui est déjà rentré avec le manteau d'un autre ?",
+"Qui s'est déjà fait refuser l'entrée d'une boîte ?",
+"Qui s'est déjà fait sortir d'un bar ?",
+"Qui s'est déjà trompé de maison en rentrant ?",
+"Qui a déjà pris le bus dans le mauvais sens après une soirée ?",
+"Qui s'est réveillé dans une ville où il ne devait pas être ?",
+"Qui a déjà mangé un kebab à six heures du matin ?",
+"Qui cuisine des pâtes à quatre heures du matin ?",
+"Qui a payé la note la plus chère dans un bar ?",
+"Qui offre une tournée et le regrette le lendemain ?",
+"Qui disparaît au moment de payer l'addition ?",
+"Qui regarde son compte en banque avec peur après une soirée ?",
+"Qui chante du karaoké sans se faire prier après un verre ?",
+"Qui monte toujours sur la table en soirée ?",
+"Qui a fini une soirée avec des inconnus ?",
+"Qui se fait des meilleurs amis pour la vie aux toilettes d'un bar ?",
+"Qui raconte sa vie au barman ?",
+"Qui connaît tous les barmans de la ville ?",
+"Qui finit toujours dans la cuisine en soirée ?",
+"Qui met la musique des autres au placard en soirée ?",
+"Qui a la photo de soirée la plus compromettante ?",
+"Qui supprime toutes ses photos le lendemain d'une soirée ?",
+"Qui a le plus peur des vidéos de ses soirées ?",
+"Qui a envoyé le pire message à deux heures du matin ?",
+"Qui a déjà appelé son ex après une soirée ?",
+"Qui a déjà envoyé un message à son ex par erreur ?",
+"Qui a déjà envoyé un message coquin à la mauvaise personne ?",
+"Qui a déjà fumé en cachette ?",
+"Qui a arrêté de fumer le plus de fois ?",
+"Qui fume « seulement en soirée » ?",
+"Qui a déjà demandé une cigarette à un inconnu ?",
+"Qui a déjà caché un paquet de cigarettes à ses parents ?",
+"Qui tousserait dès la première bouffée ?",
+"Qui a déjà essayé un joint ?",
+"Qui n'a jamais touché à rien et l'assume ?",
+"Qui a réagi le plus bizarrement à un joint ?",
+"Qui aurait un fou rire de deux heures après un joint ?",
+"Qui s'endormirait direct après un joint ?",
+"Qui viderait le frigo après un joint ?",
+"Qui a déjà mangé un space cake sans le savoir ?",
+"Qui a déjà fait semblant d'avoir fumé pour avoir l'air cool ?",
+"Qui croit reconnaître l'odeur du cannabis partout ?",
+"Qui serait incapable de reconnaître l'odeur du cannabis ?",
+"Qui visiterait Amsterdam « pour les musées » ?",
+"Qui a le passé le plus sulfureux ?",
+"Qui a été le pire adolescent ?",
+"Qui a fait le plus de bêtises à vingt ans ?",
+"Qui a eu la jeunesse la plus rock'n'roll ?",
+"Qui a vécu un festival de façon légendaire ?",
+"Qui dormirait dans sa voiture après un festival ?",
+"Qui survivrait le mieux à un week-end à Ibiza ?",
+"Qui survivrait le moins bien à un enterrement de vie de garçon ?",
+"Qui organiserait le pire enterrement de vie de jeune fille ?",
+"Qui finirait tatoué après un week-end à Las Vegas ?",
+"Qui se marierait à Las Vegas sur un coup de tête ?",
+"Qui a un tatouage regretté, ou en aura un ?",
+"Qui cache un tatouage ou un piercing ?",
+"Qui a eu le pire rendez-vous amoureux ?",
+"Qui a fui un rendez-vous en plein milieu ?",
+"Qui a inventé l'excuse la plus nulle pour finir un rendez-vous ?",
+"Qui a eu le plus de crushs gênants ?",
+"Qui a déjà eu un crush sur un prof ?",
+"Qui a déjà eu un crush sur un collègue ?",
+"Qui est tombé amoureux en vacances ?",
+"Qui a le pire ex ?",
+"Qui est resté ami avec tous ses ex ?",
+"Qui espionne ses ex sur les réseaux ?",
+"Qui drague le plus mal ?",
+"Qui drague sans s'en rendre compte ?",
+"Qui se fait draguer sans rien remarquer ?",
+"Qui a utilisé la pire phrase de drague ?",
+"Qui a embrassé la mauvaise personne en soirée ?",
+"Qui a déjà oublié le prénom de son rendez-vous ?",
+"Qui a eu le profil le plus gênant sur une appli de rencontre ?",
+"Qui passerait la nuit à swiper ?",
+"Qui a présenté la pire personne à la famille ?",
+"Qui a caché une relation à la famille ?",
+"Qui s'est déjà fait surprendre au pire moment ?",
+"Qui a déjà confondu deux prénoms au pire moment ?",
+"Qui a déjà fait le mur pour voir quelqu'un ?",
+"Qui se baignerait sans maillot à minuit ?",
+"Qui finirait sur une plage naturiste par accident ?",
+"Qui irait sur une plage naturiste exprès ?",
+"Qui perdrait au strip-poker en dix minutes ?",
+"Qui a déjà fait un karaoké en petite tenue ?",
+"Qui a la plus grosse honte jamais racontée ?",
+"Qui a un secret que personne ici ne connaît ?",
+"Qui cache encore quelque chose ce soir ?",
+"Qui aurait le plus à perdre si on lisait ses messages ?",
+"Qui effacerait son historique en premier ?",
+"Qui a dit le plus gros mensonge à son patron ?",
+"Qui s'est déjà fait porter pâle pour une fausse raison ?",
+"Qui a déjà dormi au travail ?",
+"Qui s'est ridiculisé à une fête d'entreprise ?",
+"Qui dirait ses quatre vérités à son patron après un verre ?",
+"Qui a insulté quelqu'un sans savoir qu'il était derrière ?",
+"Qui a critiqué quelqu'un dans le mauvais groupe de messages ?",
+"Qui pleure en soirée sans savoir pourquoi ?",
+"Qui se bagarre avec un videur juste avec les mots ?",
+"Qui refait le monde à trois heures du matin ?",
+"Qui lance toujours le débat politique à l'apéro ?",
+"Qui met de l'huile sur le feu dans les repas de famille ?",
+"Qui a gâché un repas de famille mémorable ?",
+"Qui a fait le discours le plus gênant à un mariage ?",
+"Qui a trop profité du bar ouvert à un mariage ?",
+"Qui a dansé la chenille en tête de file ?",
+"Qui a déjà perdu un gros pari ?",
+"Qui a dépensé le plus au casino ?",
+"Qui miserait tout sur le rouge ?",
+"Qui a fait le pari le plus stupide ?",
+"Qui a relevé le défi le plus idiot ?",
+"Qui ne refuse jamais un défi ?",
+"Qui raconterait tout si on lui demandait gentiment ?",
+"Qui inventerait une anecdote pour paraître plus fou ?",
+"Qui embellit toujours ses anecdotes ?",
+"Qui nie tout, même avec des preuves ?",
+"Qui a la gueule de bois la plus longue ?",
+"Qui a la meilleure recette contre la gueule de bois ?",
+"Qui soigne sa gueule de bois au fast-food ?",
+"Qui passe le lendemain de soirée sous la couette ?",
+"Qui est insupportable un lendemain de soirée ?",
+"Qui se lève frais comme une rose après une nuit blanche ?",
+"Qui a été le plus drôle avec un verre dans le nez ?",
+"Qui devient le plus bruyant avec un verre dans le nez ?",
+"Qui devient le plus câlin avec un verre dans le nez ?",
+"Qui raconte les secrets des autres après deux verres ?",
+"Qui se croit bon danseur après deux verres ?",
+"Qui se croit invincible après deux verres ?",
+"Qui propose toujours un after ?",
+"Qui organise l'after chez les autres ?",
+"Qui s'est réveillé sans reconnaître la pièce ?",
+"Qui a retrouvé un objet inexplicable chez lui après une soirée ?",
+"Qui a ramené un panneau ou un objet absurde de soirée ?",
+"Qui a déjà ramené un inconnu dormir sur le canapé ?",
+"Qui a dormi dans une baignoire ?",
+"Qui a dormi sur un paillasson ?",
+"Qui a dormi dans une tente qui n'était pas la sienne ?",
+"Qui s'est perdu dans un festival ?",
+"Qui est revenu d'un festival avec le pire coup de soleil ?",
+"Qui a perdu ses amis en boîte et est resté quand même ?",
+"Qui danse sans musique ?",
+"Qui a vidé la piste de danse ?",
+"Qui connaît toutes les paroles des chansons paillardes ?",
+"Qui lance les chansons paillardes à table ?",
+"Qui raconte les blagues les plus salaces ?",
+"Qui fait des sous-entendus sans s'en rendre compte ?",
+"Qui voit des sous-entendus partout ?",
+"Qui a le vocabulaire le plus fleuri ?",
+"Qui a déjà dit un gros mot au pire moment ?",
+"Qui a fait rougir toute la table ?",
+"Qui a une anecdote interdite aux grands-parents ?",
+"Qui a l'anecdote que tout le monde connaît déjà ?",
+"Qui s'arrête toujours avant la fin de son anecdote ?",
+"Qui a déjà raconté l'anecdote d'un autre comme la sienne ?",
+"Qui devrait écrire un livre sur ses soirées ?",
+"Qui aurait besoin d'un avocat après son enterrement de vie de célibataire ?",
+"Qui a organisé la soirée la plus mémorable ?",
+"Qui a vécu la soirée la plus catastrophique ?",
+"Qui a déjà eu les voisins à la porte pendant une fête ?",
+"Qui a déjà dû s'excuser auprès des voisins ?",
+"Qui a cassé quelque chose chez quelqu'un en soirée ?",
+"Qui a accusé le chien ou le chat après une bêtise ?",
+"Qui a renversé du vin rouge au pire endroit ?",
+"Qui a mis le feu à quelque chose par accident pendant un apéro ?",
+"Qui a raté l'ouverture d'une bouteille de champagne ?",
+"Qui a déjà envoyé un bouchon sur quelqu'un ?",
+"Qui n'arrive jamais à ouvrir une bouteille de vin ?",
+"Qui garde une bouteille pour une grande occasion depuis dix ans ?",
+"Qui cache ses bonnes bouteilles quand il y a du monde ?",
+"Qui apporte toujours la pire bouteille ?",
+"Qui boit dans le verre des autres sans faire attention ?",
+"Qui perd son verre toutes les dix minutes ?",
+"Qui a une préférence honteuse pour les cocktails avec un parasol ?",
+"Qui commande un cocktail juste pour son nom ?",
+"Qui fait la grimace à chaque gorgée d'alcool fort ?",
+"Qui a promis de ne plus jamais toucher à la tequila ?",
+"Qui ne supporte plus l'odeur d'un alcool à cause d'une soirée ?",
+"Qui a inventé un jeu de soirée ?",
+"Qui triche aux jeux de soirée ?",
+"Qui filme les autres en soirée ?",
+"Qui ressort les vieilles vidéos de soirée au pire moment ?",
+"Qui pourrait faire chanter toute la famille avec ses photos ?",
+"Qui a déjà publié une photo de soirée par erreur ?",
+"Qui a fait un direct ou une story regrettée le lendemain ?",
+"Qui a déjà réservé un voyage sur un coup de tête après un verre ?",
+"Qui a promis un truc énorme en soirée et l'a oublié ?",
+"Qui a signé pour un défi absurde après un verre ?",
+"Qui a déjà coupé ses cheveux en soirée ?",
+"Qui s'est déjà fait dessiner dessus en dormant ?",
+"Qui dessine sur les gens qui s'endorment ?",
+"Qui est la dernière personne à quitter un mariage ?",
+"Qui a déjà fait pleurer les mariés avec un discours ?",
+"Qui a déjà dragué à un mariage ?",
+"Qui a déjà dragué quelqu'un de la belle-famille par erreur ?",
+"Qui a déjà fait une mauvaise première impression à la belle-famille ?",
+"Qui a fait la pire gaffe devant sa belle-famille ?",
+"Qui a menti à sa belle-famille sur ses hobbies ?",
+"Qui tombe amoureux le plus vite ?",
+"Qui tombe amoureux à chaque voyage ?",
+"Qui a fait la plus grande folie par amour ?",
+"Qui a pris un train ou un avion par amour ?",
+"Qui a écrit la lettre d'amour la plus gênante ?",
+"Qui a déjà chanté une sérénade ?",
+"Qui a pris le plus beau râteau ?",
+"Qui a pris le plus de râteaux ?",
+"Qui a déjà rompu par message ?",
+"Qui a déjà disparu sans répondre après un rendez-vous ?",
+"Qui a déjà eu deux rendez-vous le même jour ?",
+"Qui a déjà amené un ami pour surveiller un rendez-vous ?",
+"Qui s'est déjà endormi pendant un rendez-vous ?",
+"Qui a déjà dit « moi aussi » sans le penser ?",
+"Qui a déjà menti sur son âge ?",
+"Qui a déjà menti sur son métier pour impressionner ?",
+"Qui a déjà donné un faux numéro ?",
+"Qui a la technique de séduction la plus étrange ?",
+"Qui a le plus de succès sans rien faire ?",
+"Qui a le type de partenaire le plus prévisible ?",
+"Qui choisit toujours la mauvaise personne ?",
+"Qui donne des conseils amoureux sans jamais les suivre ?",
+"Qui connaît tous les potins amoureux de la famille ?",
+"Qui serait parfait dans une émission de télé-réalité amoureuse ?",
+"Qui a déjà eu un suçon à cacher ?",
+"Qui a déjà porté une écharpe en été pour cacher quelque chose ?",
+"Qui a déjà été surpris tout nu ?",
+"Qui se balade tout nu chez soi ?",
+"Qui oublie de fermer les rideaux ?",
+"Qui a déjà perdu son maillot de bain dans l'eau ?",
+"Qui a déjà entendu les voisins et n'a rien dit ?",
+"Qui a les voisins les plus gênants ?",
+"Qui a déjà cru voir la police arriver et a paniqué pour rien ?",
+"Qui panique en passant la douane sans rien avoir à cacher ?",
+"Qui aurait l'air coupable à un contrôle même innocent ?",
+"Qui a cru qu'une herbe de cuisine était autre chose ?",
+"Qui ferait pousser une plante interdite sans le savoir ?",
+"Qui confond toutes les drogues dans les films ?",
+"Qui appellerait sa mère après une seule bouffée ?",
+"Qui parlerait du cosmos pendant des heures après un joint ?",
+"Qui a eu une période hippie, ou en aurait mérité une ?",
+"Qui aurait vécu à fond les années 70 ?",
+"Qui aurait fini rock star avec une guitare ?",
+"Qui a déjà fumé la chicha et fait semblant d'aimer ?",
+"Qui a déjà essayé un cigare et l'a regretté ?",
+"Qui compte le nombre de jours depuis sa dernière cigarette ?",
+"Qui est resté dehors avec les fumeurs juste pour les potins ?",
+"Qui a séché les cours pour aller au café ?",
+"Qui a eu le mot d'excuse le plus bidon ?",
+"Qui a imité la signature de ses parents ?",
+"Qui s'est échappé d'une colo ou d'un camp la nuit ?",
+"Qui a fait la plus grosse frayeur à ses parents ?",
+"Qui a déjà fouillé dans un téléphone ?",
+"Qui a le code de téléphone le plus surveillé ?",
+"Qui retourne son téléphone sur la table en permanence ?",
+"Qui a déjà parlé dans le dos de quelqu'un présent ce soir ?",
+"Qui a déjà menti pour éviter une soirée avec la famille ?",
+"Qui a déjà quitté une soirée par la fenêtre ou la porte de derrière ?",
+"Qui a le plus changé depuis ses années de fête ?",
+"Qui regrette le plus ses vingt ans ?",
+"Qui mérite le titre de légende des soirées ?",
+"Qui pourrait encore finir la nuit dehors ce soir ?"];
 const SECS=25,app=document.getElementById('app');
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const okPic=p=>typeof p==='string'&&p.length<90000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)?p:'';
@@ -2806,7 +3109,9 @@ const shoe=x=>`<path d="M${x-13} 204h20q19 3 20 20h-40z" fill="#fff" stroke="#2c
 const mascot=`<div class="mx" aria-hidden="true"><div class="my"><div class="ms"><svg class="mr" viewBox="0 0 200 228" fill="none">${limb('a1',52,100,30,142,hand(30,144))}${limb('l1',82,150,82,200,shoe(82))}${limb('l2',118,150,118,200,shoe(118))}<path d="M100 14 124 64 179 71 139 109 149 163 100 137 51 163 61 109 21 71 76 64Z" fill="#ffd447" stroke="#2c0810" stroke-width="13" stroke-linejoin="round" paint-order="stroke"/><path d="M75 62q26 9 51 0l5 13q-31 11-61 0z" fill="#d42a3f" stroke="#2c0810" stroke-width="4" stroke-linejoin="round"/><path d="M74 67 50 56m24 14-22 9" stroke="#d42a3f" stroke-width="8" stroke-linecap="round"/><ellipse cx="102" cy="92" rx="6" ry="9" fill="#2c0810"/><ellipse cx="126" cy="92" rx="6" ry="9" fill="#2c0810"/><path d="M99 108q15 19 31-1-15 4-31 1z" fill="#8f1428" stroke="#2c0810" stroke-width="4" stroke-linejoin="round"/>${limb('a2',148,100,170,142,hand(170,144))}</svg></div></div></div>`;
 const ord=n=>n===1?'1er':n+'e';
 /* deux appuis pour retirer quelqu'un */
-const sure=b=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.classList.add('sure');b.textContent='Confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent='Retirer'}},4000);return false};
+const sure=b=>{if(b.dataset.sure)return true;b.dataset.sure=1;const was=b.textContent;b.classList.add('sure');b.textContent=b.dataset.ask||'Confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent=was}},4000);return false};
+const modes=m=>`<button type="button" class="alt ${m?'':'on'}" data-a="mode" data-v="" aria-pressed="${!m}">Famille</button><button type="button" class="alt ${m?'on':''}" data-a="mode" data-v="18" data-ask="Que des adultes ? Confirmer" aria-pressed="${!!m}">Adultes 18+</button>`;
+const needSure=b=>b.dataset.a==='kick'||b.dataset.a==='mode'&&b.dataset.v==='18'&&!b.classList.contains('on');
 const PEER=window.PEER_OPTS||{};
 const code=location.hash.slice(1).toUpperCase();
 /^[A-Z]{5}$/.test(code)?phone(code):tv();
@@ -2856,14 +3161,14 @@ function tv(){
   const send=(c,m)=>{try{c.open&&c.send(m)}catch{}};
   const all=f=>conns.forEach((c,id)=>send(c,f(id)));
   const people=()=>({t:'people',people:S.people.map(({id,name,pic})=>({id,name,pic}))});
-  const state=id=>({t:'state',phase:S.phase,n:S.people.length,lead:leader()===id,q:S.list[S.i]?.q,i:S.i,total:S.list.length,vote:S.votes[id]||null,left:Math.max(0,end-Date.now()),win:S.phase==='reveal'?winners():[],board:S.phase==='end'?ranks().map(b=>[b.p.id,b.pts,b.r]):[],wait:S.phase==='end'?Math.max(0,S.endAt+T1+900-Date.now()):uniOn()?S.uniAt+UD-Date.now():0,uni:S.phase==='reveal'&&S.uni?S.uni.id:null});
+  const state=id=>({t:'state',phase:S.phase,n:S.people.length,adult:!!S.adult,lead:leader()===id,q:S.list[S.i]?.q,i:S.i,total:S.list.length,vote:S.votes[id]||null,left:Math.max(0,end-Date.now()),win:S.phase==='reveal'?winners():[],board:S.phase==='end'?ranks().map(b=>[b.p.id,b.pts,b.r]):[],wait:S.phase==='end'?Math.max(0,S.endAt+T1+900-Date.now()):uniOn()?S.uniAt+UD-Date.now():0,uni:S.phase==='reveal'&&S.uni?S.uni.id:null});
   const sync=who=>{S.at=Date.now();save('qdn-tv',S);if(who)all(people);all(state);draw()};
   const act={
     start(){if(S.people.length<2)return;
 let used=load('qdn-used');if(!Array.isArray(used))used=[];
-      let pool=QUESTIONS.filter(q=>!used.includes(q));
+      const base=S.adult?ADULT:QUESTIONS;let pool=base.filter(q=>!used.includes(q));
       /* tout est passé : on repart de zéro */
-      if(pool.length<S.len){used=[];pool=QUESTIONS}
+      if(pool.length<S.len){used=used.filter(q=>!base.includes(q));pool=base}
       const pick=mix(pool).slice(0,S.len);S.list=pick.map(q=>({q}));save('qdn-used',[...used,...pick]);S.i=-1;act.next()},
     skip(){if(!uniOn())return;S.uniAt=0;hush();sync()},
     next(){if(uniOn())return act.skip();S.uni=null;if(S.phase==='vote')return act.reveal();if(S.phase==='end')return;
@@ -2880,6 +3185,7 @@ kick(id){if(!S.people.some(p=>p.id===id))return;
       if(!S.people.length){mng=false;S.phase='lobby';S.list=[];S.i=0}
       sync(1);const v=voters();if(S.phase==='vote'&&v.length&&v.every(p=>S.votes[p.id]))act.reveal()},
     mng(){mng=!mng;draw()},
+    mode(v){if(S.phase!=='lobby')return;S.adult=v==='18';sync()},
     len(n){S.len=+n;sync()},
     reset(){conns.forEach(c=>c.close());S=fresh();save('qdn-tv',S);location.reload()}
   };
@@ -2897,7 +3203,7 @@ kick(id){if(!S.people.some(p=>p.id===id))return;
     const id=c.pid;if(!id||conns.get(id)!==c)return;
     if(m.t==='vote'&&S.phase==='vote'&&m.i===S.i&&S.people.some(p=>p.id===m.for)){S.votes[id]=m.for;sync();if(voters().every(p=>S.votes[p.id]))setTimeout(()=>S.phase==='vote'&&S.i===m.i&&voters().every(p=>S.votes[p.id])&&act.reveal(),900)}
     if(m.t==='add'){const name=cut(m.name,18);if(name&&S.people.length<24){S.people.push({id:rid(),name,pic:okPic(m.pic),phone:false});sync(1)}}
-    if(m.t==='cmd'&&leader()===id){if(m.c==='truth')act.truth(m.a);else if(m.c==='kick'){if(m.a!==id)act.kick(m.a)}else if(m.c==='next'&&(m.phase!==S.phase||m.i!==S.i))return;else if(['start','next','again'].includes(m.c))act[m.c]()}
+    if(m.t==='cmd'&&leader()===id){if(m.c==='truth')act.truth(m.a);else if(m.c==='kick'){if(m.a!==id)act.kick(m.a)}else if(m.c==='mode')act.mode(m.a);else if(m.c==='next'&&(m.phase!==S.phase||m.i!==S.i))return;else if(['start','next','again'].includes(m.c))act[m.c]()}
   }
   const drop=c=>{if(c.pid&&conns.get(c.pid)===c){conns.delete(c.pid);sync()}};
   let peer;
@@ -2918,6 +3224,7 @@ kick(id){if(!S.people.some(p=>p.id===id))return;
       const g=qrcode(0,'M');g.addData(url);g.make();
       h=`<h1>Qui de nous ?</h1><div class="lobby"><div class="qr">${net?`<p>${E(net)}</p>`:g.createSvgTag({scalable:true,margin:2})}<p>Scanne avec ton téléphone</p></div>
       <div style="display:grid;gap:3vh"><div class="faces" style="--s:min(12vw,20vh);justify-content:flex-start">${S.people.map(p=>`<div class="p ${p.phone&&!live(p.id)?'off':''}">${face(p)}<b>${E(p.name)}</b></div>`).join('')||'<h2 style="font-size:clamp(26px,3vw,52px)">On attend vos têtes…</h2>'}</div>
+      <div class="bar"><span>Mode :</span>${modes(S.adult)}</div>
       <div class="bar"><span>Questions :</span>${[10,15,20].map(n=>`<button class="alt ${S.len===n?'on':''}" data-a="len" data-v="${n}">${n}</button>`).join('')}</div>
       <div class="bar"><button data-a="start" ${S.people.length<2?'disabled':''}>C'est parti</button>${MB}<button class="alt" data-a="reset">Nouvelle partie vide</button></div></div></div>`;
     }else if(S.phase==='end'){
@@ -2931,7 +3238,7 @@ kick(id){if(!S.people.some(p=>p.id===id))return;
     }else{
       const R=S.phase==='reveal',t=tally(),w=R?winners():[];
       h=`<div class="bar"><span>Question ${S.i+1} sur ${S.list.length}</span><span class="grow"></span><span>${Object.keys(S.votes).length} vote(s)</span></div><h1>${E(q.q)}</h1>
-      ${R?`<p>${S.truth?'La vraie réponse est choisie.':w.length?'La famille a parlé. Une autre vraie réponse ? Touchez le visage.':'Personne n\'a voté.'}</p>`:`<div class="time"><i style="width:${Math.max(0,(end-Date.now())/SECS/10)}%"></i></div>`}
+      ${R?`<p>${S.truth?'La vraie réponse est choisie.':w.length?(S.adult?`${w.map(id=>E(S.people.find(p=>p.id===id)?.name)).join(', ')} : on veut l'anecdote ! Chacun peut garder ses secrets.`:'La famille a parlé. Une autre vraie réponse ? Touchez le visage.'):'Personne n\'a voté.'}</p>`:`<div class="time"><i style="width:${Math.max(0,(end-Date.now())/SECS/10)}%"></i></div>`}
       <div class="faces" style="--s:${size()}">${S.people.map(p=>R?`<button class="p ${w.includes(p.id)?'win':'lose'}" data-a="truth" data-v="${E(p.id)}"><span class="n">${t[p.id]||0}</span>${face(p)}<b>${E(p.name)}</b><div class="minis">${S.people.filter(v=>S.votes[v.id]===p.id).map(face).join('')}</div></button>`:`<div class="p ${S.votes[p.id]?'voted':''}">${face(p)}<b>${E(p.name)}</b></div>`).join('')}</div>
       <div class="bar">${MB}<span class="grow"></span><button data-a="next">${R?(S.i+1<S.list.length?'Question suivante':'Voir le classement'):'Montrer les votes'}</button></div>`;
     }
@@ -2943,7 +3250,7 @@ kick(id){if(!S.people.some(p=>p.id===id))return;
     app.innerHTML=`<section id="tv" ${cls}>${h}</section>${mng&&S.people.length?`<div class="sheet"><div role="dialog" aria-label="Gérer les joueurs"><h2>Gérer les joueurs</h2>${who(S.people,p=>p.phone&&!live(p.id))}<button data-a="mng">Fermer</button></div></div>`:''}${ev}`;
   }
   addEventListener('pointerdown',wake);addEventListener('keydown',wake);wake();
-  app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&(b.dataset.a!=='kick'||sure(b)))act[b.dataset.a](b.dataset.v)});
+  app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&(!needSure(b)||sure(b)))act[b.dataset.a](b.dataset.v)});
   addEventListener('keydown',e=>{if((e.key===' '||e.key==='ArrowRight')&&!e.repeat&&!e.target.closest?.('button')&&S.phase!=='lobby'){e.preventDefault();act.next()}});
   draw();
 }
@@ -2996,12 +3303,12 @@ function phone(code){
     if(!joined){if(key==='join')return;key='join';
       return wrap(`<h1>Qui de nous ?</h1>${gone?'<p class="msg">Tu as été retiré·e de la partie. Tu peux la rejoindre à nouveau.</p>':''}${shot('pic',me.pic,'Prendre un selfie')}<form id="join" style="display:grid;gap:12px"><input id="name" aria-label="Ton prénom" placeholder="Ton prénom" maxlength="18" autocomplete="given-name" value="${E(me.name)}" required><button>Rejoindre</button></form>`)}
     if(!st)return key!=='wait'&&(key='wait',wrap('<h1>On arrive…</h1>'));
-    const k=[st.phase,st.i,st.lead,st.phase==='lobby'?'':ppl.length,st.win,st.phase!=='vote'&&Date.now()>=showAt].join();
+    const k=[st.phase,st.i,st.lead,st.adult,st.phase==='lobby'?'':ppl.length,st.win,st.phase!=='vote'&&Date.now()>=showAt].join();
     if(k===key){if(st.phase==='lobby'){const c=document.getElementById('cnt');if(c)c.textContent=st.n;const b=document.querySelector('[data-c=start]');if(b)b.disabled=st.n<2}paint();return}
     /* garder ce qui est en train d'être tapé */
     const keep={};document.querySelectorAll('#ph input[type=text],#ph input:not([type])').forEach(i=>keep[i.id]=i.value);const foc=document.activeElement?.id;
     key=k;
-    if(st.phase==='lobby')wrap(`<h1>C'est bon, ${E(me.name)} !</h1><p>Regarde la télé. Joueurs : <span id="cnt">${st.n}</span></p>${lead(['start',"C'est parti"])}${manage()}
+    if(st.phase==='lobby')wrap(`<h1>C'est bon, ${E(me.name)} !</h1><p>Regarde la télé. Joueurs : <span id="cnt">${st.n}</span></p>${st.adult?'<p class="msg">Mode adultes 18+ : soirées, alcool et anecdotes.</p>':''}${st.lead?`<div class="panel"><h2>Mode de jeu</h2>${modes(st.adult)}</div>`:''}${lead(['start',"C'est parti"])}${manage()}
       
       <form id="add" class="panel"><h2>Quelqu'un sans téléphone ?</h2><p>On pourra voter pour cette personne.</p>${shot('pica',picA,'Prendre sa photo')}<input id="an" aria-label="Son prénom" maxlength="18" placeholder="Son prénom"><button>Ajouter</button></form>
       <button class="alt" data-c="edit">Changer mon prénom ou ma photo</button>`);
@@ -3027,7 +3334,7 @@ function phone(code){
     if(d.vote){mine=d.vote;paint();send({t:'vote',i:st.i,for:mine})}
     if(d.truth)send({t:'cmd',c:'truth',a:d.truth});
     if(d.cam)return camera(d.cam);
-    if(d.a==='kick'){if(sure(b))send({t:'cmd',c:'kick',a:d.v});return}
+    if(d.a){if(!needSure(b)||sure(b))send({t:'cmd',c:d.a,a:d.v});return}
     if(d.c==='mng'){mng=!mng;key='';view()}else if(d.c==='edit'){joined=false;view()}else if(d.c)send({t:'cmd',c:d.c,phase:st.phase,i:st.i})});
   view();dial();
 }
